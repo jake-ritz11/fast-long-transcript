@@ -1,0 +1,29 @@
+{
+  "name": "fast-long-transcript",
+  "version": "1.0.0",
+  "description": "A chat transcript with 10,000 messages and a streaming reply, profiled stage by stage.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4317 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "bench": "node bench/run.mjs"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.15.4",
+    "marked": "^18.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "private": true
+}

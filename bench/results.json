@@ -1,0 +1,471 @@
+{
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "ram": "32 GB",
+    "os": "Windows 10 (build 19045)",
+    "browser": "Chrome 159.0.8154.108",
+    "throttle": 4,
+    "count": 10000,
+    "seconds": 10,
+    "runsPerStage": 3,
+    "date": "2026-12-19"
+  },
+  "runs": [
+    {
+      "name": "Naive baseline",
+      "query": "s1=0&s2=0&s3=0&s4=0",
+      "inp": 1856,
+      "p50": 64.20000000000073,
+      "p95": 1828.7000000000007,
+      "p99": 2053.7999999999993,
+      "frames": 53,
+      "longFrames": 25,
+      "longFrameMs": 9213.800000190735,
+      "domNodes": 80602,
+      "rowsMounted": 10001,
+      "heapMb": 91.47521591186523,
+      "samples": [
+        {
+          "inp": {
+            "total": 15104,
+            "inputDelay": 15105.100000023842,
+            "processing": 0.8999999761581421,
+            "presentation": 0,
+            "interactions": 1
+          },
+          "p50": 3.599999999998545,
+          "p95": 3.7000000000007276,
+          "p99": 100.09999999999854,
+          "frames": 494,
+          "longFrames": 3,
+          "longFrameMs": 1193.3000000715256,
+          "domNodes": 80602,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 33.93984889984131,
+          "seconds": 20.925100000023843
+        },
+        {
+          "inp": {
+            "total": 1856,
+            "inputDelay": 755.5,
+            "processing": 2.399999976158142,
+            "presentation": 1098.1000000238419,
+            "interactions": 4
+          },
+          "p50": 64.20000000000073,
+          "p95": 1828.7000000000007,
+          "p99": 2053.7999999999993,
+          "frames": 53,
+          "longFrames": 25,
+          "longFrameMs": 9213.800000190735,
+          "domNodes": 80602,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 91.47521591186523,
+          "seconds": 12.926
+        },
+        {
+          "inp": {
+            "total": 1784,
+            "inputDelay": 729.2000000476837,
+            "processing": 0.5,
+            "presentation": 1054.2999999523163,
+            "interactions": 5
+          },
+          "p50": 3.600000000000364,
+          "p95": 207.1999999999989,
+          "p99": 1928.800000000001,
+          "frames": 146,
+          "longFrames": 24,
+          "longFrameMs": 8815.300000071526,
+          "domNodes": 80602,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 91.22638511657715,
+          "seconds": 12.829700000047684
+        }
+      ]
+    },
+    {
+      "name": "+ 1 · only what changed renders",
+      "query": "s1=1&s2=0&s3=0&s4=0",
+      "inp": 704,
+      "p50": 3.600000000000364,
+      "p95": 460.89999999999964,
+      "p99": 703.6999999999989,
+      "frames": 145,
+      "longFrames": 30,
+      "longFrameMs": 5740.200000047684,
+      "domNodes": 80602,
+      "rowsMounted": 10001,
+      "heapMb": 38.31499671936035,
+      "samples": [
+        {
+          "inp": {
+            "total": 784,
+            "inputDelay": 498.8000000715256,
+            "processing": 0.5,
+            "presentation": 284.6999999284744,
+            "interactions": 8
+          },
+          "p50": 3.600000000000364,
+          "p95": 446.40000000000055,
+          "p99": 625,
+          "frames": 151,
+          "longFrames": 33,
+          "longFrameMs": 5900.799999475479,
+          "domNodes": 80602,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 38.35693836212158,
+          "seconds": 10.186300000071526
+        },
+        {
+          "inp": {
+            "total": 696,
+            "inputDelay": 422.5,
+            "processing": 0.20000004768371582,
+            "presentation": 273.2999999523163,
+            "interactions": 7
+          },
+          "p50": 3.600000000000364,
+          "p95": 464.3000000000002,
+          "p99": 721.6000000000004,
+          "frames": 158,
+          "longFrames": 35,
+          "longFrameMs": 6146.899999856949,
+          "domNodes": 80602,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 38.37319850921631,
+          "seconds": 10.2175
+        },
+        {
+          "inp": {
+            "total": 704,
+            "inputDelay": 194.79999995231628,
+            "processing": 1.600000023841858,
+            "presentation": 507.60000002384186,
+            "interactions": 9
+          },
+          "p50": 3.600000000000364,
+          "p95": 460.89999999999964,
+          "p99": 703.6999999999989,
+          "frames": 145,
+          "longFrames": 30,
+          "longFrameMs": 5740.200000047684,
+          "domNodes": 80602,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 38.31499671936035,
+          "seconds": 10.226899999976158
+        }
+      ]
+    },
+    {
+      "name": "+ 2 · memoized markdown",
+      "query": "s1=1&s2=1&s3=0&s4=0",
+      "inp": 792,
+      "p50": 3.600000000000364,
+      "p95": 507.2000000000007,
+      "p99": 689.2999999999993,
+      "frames": 142,
+      "longFrames": 32,
+      "longFrameMs": 5950.299999475479,
+      "domNodes": 93086,
+      "rowsMounted": 10001,
+      "heapMb": 44.55488204956055,
+      "samples": [
+        {
+          "inp": {
+            "total": 792,
+            "inputDelay": 446,
+            "processing": 0.3999999761581421,
+            "presentation": 345.60000002384186,
+            "interactions": 7
+          },
+          "p50": 3.600000000000364,
+          "p95": 507.2000000000007,
+          "p99": 689.2999999999993,
+          "frames": 142,
+          "longFrames": 32,
+          "longFrameMs": 5950.299999475479,
+          "domNodes": 93086,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 44.55488204956055,
+          "seconds": 10.255
+        },
+        {
+          "inp": {
+            "total": 760,
+            "inputDelay": 462.60000002384186,
+            "processing": 0.3999999761581421,
+            "presentation": 297,
+            "interactions": 7
+          },
+          "p50": 3.600000000000364,
+          "p95": 260.7000000000007,
+          "p99": 603.6000000000004,
+          "frames": 225,
+          "longFrames": 34,
+          "longFrameMs": 5649.700000166893,
+          "domNodes": 93086,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 44.604286193847656,
+          "seconds": 10.360899999976159
+        },
+        {
+          "inp": {
+            "total": 864,
+            "inputDelay": 520,
+            "processing": 0.5,
+            "presentation": 343.5,
+            "interactions": 7
+          },
+          "p50": 3.600000000000364,
+          "p95": 500.09999999999854,
+          "p99": 714.2999999999993,
+          "frames": 135,
+          "longFrames": 31,
+          "longFrameMs": 5998.6999989748,
+          "domNodes": 93086,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 44.551177978515625,
+          "seconds": 10.195100000023842
+        }
+      ]
+    },
+    {
+      "name": "+ 3 · content-visibility",
+      "query": "s1=1&s2=1&s3=1&m=cv&s4=0",
+      "inp": 48,
+      "p50": 3.600000000000364,
+      "p95": 14.300000000000182,
+      "p99": 35.69999999999982,
+      "frames": 1826,
+      "longFrames": 2,
+      "longFrameMs": 144.20000004768372,
+      "domNodes": 93287,
+      "rowsMounted": 10001,
+      "heapMb": 48.495707511901855,
+      "samples": [
+        {
+          "inp": {
+            "total": 56,
+            "inputDelay": 44.10000002384186,
+            "processing": 0.2999999523162842,
+            "presentation": 11.600000023841858,
+            "interactions": 30
+          },
+          "p50": 3.600000000000364,
+          "p95": 14.300000000000182,
+          "p99": 35.69999999999982,
+          "frames": 1820,
+          "longFrames": 2,
+          "longFrameMs": 133.70000004768372,
+          "domNodes": 93287,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 48.50007152557373,
+          "seconds": 10.127799999952316
+        },
+        {
+          "inp": {
+            "total": 40,
+            "inputDelay": 6.699999928474426,
+            "processing": 2.200000047683716,
+            "presentation": 31.100000023841858,
+            "interactions": 30
+          },
+          "p50": 3.600000000000364,
+          "p95": 14.300000000000182,
+          "p99": 32.19999999999982,
+          "frames": 1847,
+          "longFrames": 2,
+          "longFrameMs": 127.30000007152557,
+          "domNodes": 93287,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 48.50075817108154,
+          "seconds": 10.155399999976158
+        },
+        {
+          "inp": {
+            "total": 48,
+            "inputDelay": 46.39999997615814,
+            "processing": 0.6999999284744263,
+            "presentation": 0.9000000953674316,
+            "interactions": 28
+          },
+          "p50": 3.600000000000364,
+          "p95": 14.300000000000182,
+          "p99": 35.69999999999982,
+          "frames": 1826,
+          "longFrames": 2,
+          "longFrameMs": 144.20000004768372,
+          "domNodes": 93287,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 48.495707511901855,
+          "seconds": 10.118799999952316
+        }
+      ]
+    },
+    {
+      "name": "+ 3 · virtualized instead",
+      "query": "s1=1&s2=1&s3=1&m=virtual&s4=0",
+      "inp": 24,
+      "p50": 3.599999999999909,
+      "p95": 7.100000000000364,
+      "p99": 10.699999999999818,
+      "frames": 2552,
+      "longFrames": 0,
+      "longFrameMs": 0,
+      "domNodes": 304,
+      "rowsMounted": 12,
+      "heapMb": 12.815463066101074,
+      "samples": [
+        {
+          "inp": {
+            "total": 16,
+            "inputDelay": 0.5,
+            "processing": 1.8000000715255737,
+            "presentation": 13.699999928474426,
+            "interactions": 9
+          },
+          "p50": 3.599999999999909,
+          "p95": 7.199999999999818,
+          "p99": 10.700000000000045,
+          "frames": 2496,
+          "longFrames": 0,
+          "longFrameMs": 0,
+          "domNodes": 293,
+          "rowsMounted": 10,
+          "rowsTotal": 10001,
+          "heapMb": 13.095937728881836,
+          "seconds": 10.040799999952316
+        },
+        {
+          "inp": {
+            "total": 24,
+            "inputDelay": 7.900000095367432,
+            "processing": 0.5999999046325684,
+            "presentation": 15.5,
+            "interactions": 12
+          },
+          "p50": 3.599999999999909,
+          "p95": 7.100000000000364,
+          "p99": 10.699999999999818,
+          "frames": 2552,
+          "longFrames": 0,
+          "longFrameMs": 0,
+          "domNodes": 304,
+          "rowsMounted": 12,
+          "rowsTotal": 10001,
+          "heapMb": 12.815463066101074,
+          "seconds": 10.142600000023842
+        },
+        {
+          "inp": {
+            "total": 24,
+            "inputDelay": 7.899999976158142,
+            "processing": 0.3999999761581421,
+            "presentation": 15.700000047683716,
+            "interactions": 10
+          },
+          "p50": 3.599999999999909,
+          "p95": 7.100000000000364,
+          "p99": 10.699999999999818,
+          "frames": 2515,
+          "longFrames": 0,
+          "longFrameMs": 0,
+          "domNodes": 293,
+          "rowsMounted": 10,
+          "rowsTotal": 10001,
+          "heapMb": 12.996740341186523,
+          "seconds": 10.039399999976158
+        }
+      ]
+    },
+    {
+      "name": "+ 4 · pinning (all four, content-visibility)",
+      "query": "s1=1&s2=1&s3=1&m=cv&s4=1",
+      "inp": 40,
+      "p50": 3.600000000000364,
+      "p95": 14.200000000000728,
+      "p99": 32.099999999999454,
+      "frames": 1917,
+      "longFrames": 2,
+      "longFrameMs": 120.79999995231628,
+      "domNodes": 93287,
+      "rowsMounted": 10001,
+      "heapMb": 50.711103439331055,
+      "samples": [
+        {
+          "inp": {
+            "total": 40,
+            "inputDelay": 38,
+            "processing": 0.5,
+            "presentation": 1.5,
+            "interactions": 30
+          },
+          "p50": 3.600000000000364,
+          "p95": 14.200000000000728,
+          "p99": 32.19999999999982,
+          "frames": 1893,
+          "longFrames": 2,
+          "longFrameMs": 153.60000002384186,
+          "domNodes": 93287,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 50.626282691955566,
+          "seconds": 10.1975
+        },
+        {
+          "inp": {
+            "total": 40,
+            "inputDelay": 36,
+            "processing": 0.3999999761581421,
+            "presentation": 3.600000023841858,
+            "interactions": 28
+          },
+          "p50": 3.600000000000364,
+          "p95": 14.200000000000728,
+          "p99": 32.099999999999454,
+          "frames": 1917,
+          "longFrames": 2,
+          "longFrameMs": 120.79999995231628,
+          "domNodes": 93287,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 50.711103439331055,
+          "seconds": 10.089399999976159
+        },
+        {
+          "inp": {
+            "total": 64,
+            "inputDelay": 49.60000002384186,
+            "processing": 0.19999992847442627,
+            "presentation": 14.200000047683716,
+            "interactions": 30
+          },
+          "p50": 3.600000000000364,
+          "p95": 14.300000000000182,
+          "p99": 32.30000000000018,
+          "frames": 1836,
+          "longFrames": 4,
+          "longFrameMs": 274.10000002384186,
+          "domNodes": 93287,
+          "rowsMounted": 10001,
+          "rowsTotal": 10001,
+          "heapMb": 50.46550464630127,
+          "seconds": 10.212
+        }
+      ]
+    }
+  ]
+}
