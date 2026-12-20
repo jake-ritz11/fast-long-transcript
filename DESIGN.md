@@ -12,6 +12,13 @@ demo they read the measured before/after table and what didn't work.
 `--line`, `--muted`, `--stage`, one orange `--hot` for the live mark, focus and the primary button, `--ease`,
 `--dur`, Helvetica Neue, and `ui-monospace` for numbers (tabular figures). Light and dark follow the system.
 
+**Chat look:** messages sit in a centered 680 px column. Your messages are right-aligned `--muted` bubbles;
+replies are plain text with no bubble or avatar. The message box is a `--paper` card with the studies' shadow,
+and its round button is Send (orange arrow) when idle and Stop (`--ink` square) while a reply streams. The motion
+copies claude.ai's own CSS, measured live in Chrome on 2026-12-20: a message you send rises 10 px on a 1.1 s
+spring; for 900 ms before the first token the reply shows a pulsing dot and "Thinking" with a light band sweeping
+across it every 3 s; streamed text sharpens in from a 6 px blur over 90 ms.
+
 **Screens:** one page.
 
 1. **Header:** title, one line on what it is, and a link down to the results.
@@ -29,7 +36,7 @@ demo they read the measured before/after table and what didn't work.
 | 1 · Only what changed renders | One `messages` array in app state; every token re-renders every row, and the message box's text lives in app state too | Rows subscribe to their own message by id, token updates are batched once per frame, the message box owns its text |
 | 2 · Memoized markdown | The whole message is re-parsed on every render | The message is split into blocks, each memoized by its source text, so only the last block re-parses |
 | 3 · Off-screen rows | Every row is laid out and painted | `content-visibility: auto` with `contain-intrinsic-size` on chunks of 50 rows (on each row, the per-frame viewport checks cost more than they saved), or a virtualized list (TanStack Virtual); one or the other |
-| 4 · Pin to bottom | `scrollTop = scrollHeight` on every update, so scrolling up while it streams is pulled back down | Follows only while within 150 px of the end, lets go the moment the reader scrolls up, and shows "Jump to latest" |
+| 4 · Pin to bottom | `scrollTop = scrollHeight` on every update, so scrolling up while it streams is pulled back down | Lets go the moment the reader scrolls up (wheel, keys, touch or the scrollbar), shows "Jump to latest", and picks up again within 8 px of the end |
 
 **Honest measuring:** the in-page "Extra render work" slider repeats each row's render work N times. It makes
 render cost visible on a fast machine; it is not CPU throttling and is labelled as such. The results table
@@ -52,9 +59,9 @@ box while a reply streams.
 | 5 | A filter keeps the other choices in view | not used | No filtering. |
 | 6 | A number shows what it is made of | met | INP shows its three parts (input delay, processing, presentation) under the total; long frames shows "N of M frames"; DOM nodes shows how many rows are mounted out of 10,000. |
 | 7 | Show what moves when one thing changes | not used | The stages do not depend on each other; each can be turned on alone. |
-| 8 | Show the shape of what is coming | not used | Nothing is fetched: messages are generated in the page from a seed. The streaming reply keeps its cursor and the status region says when it starts and ends. |
+| 8 | Show the shape of what is coming | not used | Nothing is fetched: messages are generated in the page from a seed. Before the first token the reply shows "Thinking", and the status region says when it starts and ends. |
 | 9 | Say whether a save is a promise or a fact | not used | Send adds the message to the page; nothing is saved or sent anywhere. |
-| 10 | Pick the curve for the job | met | "Jump to latest" fades and lifts in at `--dur` (190 ms) on `--ease`. With reduced motion on, jumping to the end does not smooth-scroll, the pill appears without moving, and the streaming cursor stops blinking. |
-| 11 | Motion can be interrupted | met | The pill uses transitions on `opacity` and `transform`, so scrolling up and back mid-fade reverses from where it is. |
+| 10 | Pick the curve for the job | met | "Jump to latest" fades and lifts in at `--dur` (190 ms) on `--ease`. A sent message rises on a spring that overshoots slightly and settles, so it reads as arriving; streamed text uses a fast ease-out (90 ms) so it never lags the stream. With reduced motion on, jumping to the end does not smooth-scroll, the pill appears without moving, sent messages and text appear at once, and the dot and "Thinking" hold still. |
+| 11 | Motion can be interrupted | met | The pill uses transitions on `opacity` and `transform`, so scrolling up and back mid-fade reverses from where it is. The text reveal survives markdown re-renders: after each render the last 90 ms of text is wrapped again with a negative delay, so each piece resumes where it was. Stop ends a reply at once, during "Thinking" too. |
 | 12 | A menu grows from its trigger | not used | No menus: the off-screen method is a two-button segmented control and the rest are toggles and sliders. |
-| 13 | The second tooltip comes at once | not used | No icon-only buttons; every control has visible text. |
+| 13 | The second tooltip comes at once | not used | No tooltips. The only icon-only buttons are Send and Stop, which carry `aria-label`s and sit where every chat app puts them. |

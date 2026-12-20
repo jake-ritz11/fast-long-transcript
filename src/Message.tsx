@@ -1,4 +1,4 @@
-import { memo, useMemo, useSyncExternalStore } from 'react'
+import { memo, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import { marked, type Token } from 'marked'
 import type { Msg } from './data'
 import type { Store } from './store'
@@ -52,17 +52,80 @@ function BlockMarkdown({ text, extraWork }: { text: string; extraWork: number })
   )
 }
 
+const REVEAL_MS = 90
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// New text sharpens in from a blur, each arrival in its own span. Markdown re-renders replace the
+// HTML, so after every render the arrivals from the last 90 ms are wrapped again, with a negative
+// delay that resumes each one where it was. Only the end of the reply is walked.
+function useReveal(root: React.RefObject<HTMLDivElement | null>, text: string, streaming: boolean) {
+  const seen = useRef(0)
+  const arrivals = useRef<{ from: number; t: number }[]>([])
+  useLayoutEffect(() => {
+    const el = root.current
+    if (!el || !streaming || reduceMotion()) {
+      seen.current = 0
+      arrivals.current = []
+      return
+    }
+    const now = performance.now()
+    const total = el.textContent!.length
+    if (total > seen.current) arrivals.current.push({ from: seen.current, t: now })
+    seen.current = total
+    arrivals.current = arrivals.current.filter((a) => now - a.t < REVEAL_MS)
+    if (!arrivals.current.length) return
+    const start = arrivals.current[0].from
+    let last: Node = el
+    while (last.lastChild) last = last.lastChild
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    walker.currentNode = last
+    let node: Node | null = last.nodeType === Node.TEXT_NODE ? last : walker.previousNode()
+    let end = total
+    while (node && end > start) {
+      const len = node.textContent!.length
+      const nodeStart = end - len
+      const prev = walker.previousNode()
+      // Whitespace between table cells or list items can't hold a span; it has nothing to show anyway.
+      if (/\S/.test(node.textContent!) && !(node.parentElement as HTMLElement).classList.contains('rv')) {
+        // Split this text node at each arrival boundary inside it, last piece first.
+        let piece = node as Text
+        for (let i = arrivals.current.length - 1; i >= 0; i--) {
+          const a = arrivals.current[i]
+          const cut = Math.max(a.from, nodeStart) - nodeStart
+          if (a.from >= end || cut >= piece.length) continue
+          const tail = cut > 0 ? piece.splitText(cut) : piece
+          const span = document.createElement('span')
+          span.className = 'rv'
+          span.style.animationDelay = -(now - a.t) + 'ms'
+          tail.replaceWith(span)
+          span.append(tail)
+          if (cut === 0) break
+        }
+      }
+      end = nodeStart
+      node = prev
+    }
+  })
+}
+
 export function MessageView({ msg, opts }: { msg: Msg; opts: RenderOpts }) {
   const Md = opts.memoBlocks ? BlockMarkdown : WholeMarkdown
+  const reply = useRef<HTMLDivElement>(null)
+  useReveal(reply, msg.text, msg.streaming)
+  const fresh = msg.fresh ? ' fresh' : ''
   return (
     <article className={'msg ' + msg.role} data-row="">
       <h3 className="sr">{msg.role === 'user' ? 'You said' : 'Reply'}</h3>
       {msg.role === 'user' ? (
-        <p className="bubble">{msg.text}</p>
+        <p className={'bubble' + fresh}>{msg.text}</p>
+      ) : msg.streaming && !msg.text ? (
+        <p className={'thinking' + fresh}>
+          <span className="tdot" aria-hidden="true" />
+          <span className="shim">Thinking</span>
+        </p>
       ) : (
-        <div className="reply" aria-busy={msg.streaming || undefined}>
-          <Md text={msg.text} extraWork={opts.extraWork} />
-          {msg.streaming && <span className="caret" aria-hidden="true" />}
+        <div className="reply" ref={reply} aria-busy={msg.streaming || undefined}>
+          {msg.text ? <Md text={msg.text} extraWork={opts.extraWork} /> : <p className="stopped">Stopped</p>}
         </div>
       )}
     </article>

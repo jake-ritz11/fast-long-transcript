@@ -53,9 +53,9 @@ export class Store {
     return () => set!.delete(fn)
   }
 
-  add(role: Msg['role'], text: string, streaming = false): string {
+  add(role: Msg['role'], text: string, streaming = false, fresh = false): string {
     const id = 'm' + this.next++
-    this.byId.set(id, { id, role, text, streaming })
+    this.byId.set(id, { id, role, text, streaming, fresh })
     this.ids = [...this.ids, id]
     this.allDirty = true
     this.listListeners.forEach((f) => f())
@@ -78,6 +78,7 @@ export type StreamEvent = 'start' | 'end'
 // batched, tokens wait for the next animation frame and land as one update.
 export class Streamer {
   private timer = 0
+  private wait = 0
   private raf = 0
   private pending = ''
   private replyId = ''
@@ -92,15 +93,25 @@ export class Streamer {
   ) {}
 
   get active(): boolean {
-    return this.timer !== 0
+    return this.timer !== 0 || this.wait !== 0
   }
 
-  start(): void {
+  // `delay` holds the reply empty for a moment first, the way a model thinks before its first token.
+  start(delay = 0): void {
     this.stop()
     const tokens = replyTokens(1000 + this.replies++)
     this.text = ''
-    this.replyId = this.store.add('assistant', '', true)
+    this.replyId = this.store.add('assistant', '', true, true)
     this.onEvent('start')
+    if (delay > 0) {
+      this.wait = window.setTimeout(() => {
+        this.wait = 0
+        this.run(tokens)
+      }, delay)
+    } else this.run(tokens)
+  }
+
+  private run(tokens: string[]): void {
     let i = 0
     let last = performance.now()
     let owed = 0
@@ -121,9 +132,11 @@ export class Streamer {
 
   stop(): void {
     if (this.timer) window.clearInterval(this.timer)
+    if (this.wait) window.clearTimeout(this.wait)
     if (this.raf) cancelAnimationFrame(this.raf)
-    const wasActive = this.timer !== 0
+    const wasActive = this.timer !== 0 || this.wait !== 0
     this.timer = 0
+    this.wait = 0
     this.raf = 0
     if (wasActive) {
       this.flush('')

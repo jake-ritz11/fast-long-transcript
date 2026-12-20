@@ -118,10 +118,14 @@ function Composer({
   value,
   onChange,
   onSend,
+  onStop,
+  streaming,
 }: {
   value?: string
   onChange?: (v: string) => void
   onSend: (text: string) => void
+  onStop: () => void
+  streaming: boolean
 }) {
   // Stage 1 off: the text lives in app state (value/onChange), so each key re-renders the app.
   const [own, setOwn] = useState('')
@@ -137,19 +141,29 @@ function Composer({
         set('')
       }}
     >
-      <label htmlFor="composer" className="sr">
-        Message
-      </label>
-      <input
-        id="composer"
-        autoComplete="off"
-        placeholder="Type while it streams…"
-        value={text}
-        onChange={(e) => set(e.target.value)}
-      />
-      <button type="submit" className="primary">
-        Send
-      </button>
+      <div className="composerBox">
+        <label htmlFor="composer" className="sr">
+          Message
+        </label>
+        <input
+          id="composer"
+          autoComplete="off"
+          placeholder="Type while it streams…"
+          value={text}
+          onChange={(e) => set(e.target.value)}
+        />
+        {streaming ? (
+          <button type="button" className="iconBtn stop" aria-label="Stop" onClick={onStop}>
+            <span aria-hidden="true" />
+          </button>
+        ) : (
+          <button type="submit" className="iconBtn send" aria-label="Send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+          </button>
+        )}
+      </div>
     </form>
   )
 }
@@ -269,9 +283,10 @@ export function App() {
     document.getElementById('composer')?.focus()
   }
   const send = (text: string) => {
-    store.add('user', text)
-    streamer.current!.start()
+    store.add('user', text, false, true)
+    streamer.current!.start(900)
   }
+  const stop = () => streamer.current!.stop()
 
   const panel = <Panel cfg={cfg} set={set} onRecord={record} onReset={() => metrics.reset()} streaming={streaming} />
 
@@ -308,9 +323,9 @@ export function App() {
               smartPin={cfg.smartPin}
               footer={
                 cfg.perRow ? (
-                  <Composer onSend={send} />
+                  <Composer onSend={send} onStop={stop} streaming={streaming} />
                 ) : (
-                  <Composer value={draft} onChange={setDraft} onSend={send} />
+                  <Composer value={draft} onChange={setDraft} onSend={send} onStop={stop} streaming={streaming} />
                 )
               }
             />

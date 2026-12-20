@@ -77,11 +77,11 @@ export function Results() {
       <h3>What each stage did</h3>
       <ul>
         <li>
-          <strong>Naive.</strong> Every token re-rendered and re-parsed all 10,000 messages. A keystroke waited almost two
-          seconds to show up. In one of the three runs a single keystroke took 15 seconds.
+          <strong>Naive.</strong> Every token re-rendered and re-parsed all 10,000 messages. A keystroke waited about a
+          second and a half to show up, and 31 of 168 frames took over 50 ms.
         </li>
         <li>
-          <strong>1 · Only what changed renders.</strong> INP went from 1,856 to 704 ms, and the heap from 91 to 38 MB. But each token
+          <strong>1 · Only what changed renders.</strong> INP went from 1,528 to 608 ms, and the heap from 63 to 42 MB. But each token
           still made the browser lay out and paint 10,000 rows, so frames stayed slow.
         </li>
         <li>
@@ -92,12 +92,13 @@ export function Results() {
         </li>
         <li>
           <strong>3 · Skip off-screen rows.</strong> This was the one that mattered. <code>content-visibility</code> on
-          chunks of 50 rows took INP to 48 ms and the p95 frame to 14 ms, with all 10,000 rows still in the page, so
-          Ctrl+F finds the first message. Virtualizing went further (INP 24 ms, p95 7 ms, 13 MB of heap instead of 48), but
+          chunks of 50 rows took INP to 72 ms and the p95 frame to 14 ms, with all 10,000 rows still in the page, so
+          Ctrl+F finds the first message. Virtualizing went further (INP 24 ms, p95 11 ms, 10 MB of heap instead of 52), but
           only about 10 rows exist at a time and find-in-page can't reach the rest.
         </li>
         <li>
-          <strong>4 · Pinning.</strong> No change in the numbers, and none expected: it fixes behavior. Naive pinning sets
+          <strong>4 · Pinning.</strong> No real change in the numbers, and none expected: it fixes behavior. Stage 3's
+          own three runs ranged from 48 to 472 ms of INP. Naive pinning sets
           the scroll to the end on every change, so scrolling up while it streams snaps back. The fixed version lets go on
           the first scroll-up and offers Jump to latest.
         </li>

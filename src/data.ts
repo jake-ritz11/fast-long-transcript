@@ -7,6 +7,8 @@ export interface Msg {
   role: Role
   text: string
   streaming: boolean
+  /** Sent during this visit, so it animates in; the seeded history does not. */
+  fresh?: boolean
 }
 
 export function mulberry32(seed: number): () => number {
