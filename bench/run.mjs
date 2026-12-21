@@ -19,7 +19,7 @@ const ONLY = arg('only', '')
 const PORT = 4317
 
 export const CONFIGS = [
-  ['Naive baseline', 's1=0&s2=0&s3=0&s4=0'],
+  ['Before', 's1=0&s2=0&s3=0&s4=0'],
   ['+ 1 · only what changed renders', 's1=1&s2=0&s3=0&s4=0'],
   ['+ 2 · memoized markdown', 's1=1&s2=1&s3=0&s4=0'],
   ['+ 3 · content-visibility', 's1=1&s2=1&s3=1&m=cv&s4=0'],
@@ -99,7 +99,7 @@ try {
       console.log(`${name} #${r + 1}: INP ${s.inp?.total ?? '-'} · p95 ${s.p95.toFixed(1)} · long ${s.longFrames}/${s.frames} · DOM ${s.domNodes}`)
     }
     // Report the whole run with the median INP, not a median per column: one run's numbers belong
-    // together, and the naive baseline swings too far between runs for mixed medians to mean much.
+    // together, and the Before run swings too far between runs for mixed medians to mean much.
     const byInp = [...snaps].sort((a, b) => (a.inp?.total ?? a.p95) - (b.inp?.total ?? b.p95))
     const m = byInp[Math.floor(byInp.length / 2)]
     runs.push({

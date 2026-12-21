@@ -24,7 +24,7 @@ The bench drives the installed Google Chrome through Playwright with a fresh, em
 
 ## The stages
 
-| Stage | Naive | Fixed |
+| Stage | Before | After |
 | --- | --- | --- |
 | 1 · Only what changed renders | One `messages` array in app state; every token re-renders every row, and the message box's text lives in app state too | Rows subscribe to their own message by id, token updates are batched once per frame, the message box owns its text |
 | 2 · Memoized markdown | The whole message is re-parsed on every render | The message is split into top-level blocks, each memoized by its source text |
@@ -37,7 +37,7 @@ Measured on Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz, 32 GB RAM, Windows 10 (bui
 
 | Stages on | INP (ms) | Frame p50 / p95 / p99 (ms) | Long frames | DOM nodes | Rows mounted | Heap (MB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Naive baseline | 1,528 | 3.6 / 232.1 / 1,553.8 | 31 of 168 | 80,638 | 10,001 | 63 |
+| Before | 1,528 | 3.6 / 232.1 / 1,553.8 | 31 of 168 | 80,638 | 10,001 | 63 |
 | + 1 · only what changed renders | 608 | 3.6 / 246.6 / 450.2 | 43 of 312 | 80,638 | 10,001 | 42 |
 | + 2 · memoized markdown | 600 | 3.6 / 300.0 / 467.9 | 37 of 249 | 93,141 | 10,001 | 48 |
 | + 3 · content-visibility | 72 | 3.6 / 14.3 / 32.1 | 1 of 1,825 | 93,355 | 10,001 | 52 |

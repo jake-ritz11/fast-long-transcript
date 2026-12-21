@@ -29,9 +29,9 @@ across it every 3 s; streamed text sharpens in from a 6 px blur over 90 ms.
 4. **Results:** the benchmark table per stage, how it was measured (hardware, browser, CPU slowdown), and what
    didn't work.
 
-**The stages** (each a toggle, on top of a naive baseline):
+**The stages** (each a toggle, on top of the Before version):
 
-| Stage | Naive | Fixed |
+| Stage | Before | After |
 | --- | --- | --- |
 | 1 · Only what changed renders | One `messages` array in app state; every token re-renders every row, and the message box's text lives in app state too | Rows subscribe to their own message by id, token updates are batched once per frame, the message box owns its text |
 | 2 · Memoized markdown | The whole message is re-parsed on every render | The message is split into blocks, each memoized by its source text, so only the last block re-parses |

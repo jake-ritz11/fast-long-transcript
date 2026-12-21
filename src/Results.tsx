@@ -77,7 +77,7 @@ export function Results() {
       <h3>What each stage did</h3>
       <ul>
         <li>
-          <strong>Naive.</strong> Every token re-rendered and re-parsed all 10,000 messages. A keystroke waited about a
+          <strong>Before.</strong> Every token re-rendered and re-parsed all 10,000 messages. A keystroke waited about a
           second and a half to show up, and 31 of 168 frames took over 50 ms.
         </li>
         <li>
@@ -97,8 +97,8 @@ export function Results() {
         </li>
         <li>
           <strong>4 · Pinning.</strong> The numbers didn't really move, and I didn't expect them to. This one fixes
-          behavior. For scale, stage 3's own three runs ranged from 48 to 472 ms of INP. Naive pinning sets
-          the scroll to the end on every change, so scrolling up while it streams snaps back. The fixed version lets go on
+          behavior. For scale, stage 3's own three runs ranged from 48 to 472 ms of INP. Before, pinning sets
+          the scroll to the end on every change, so scrolling up while it streams snaps back. After, it lets go on
           the first scroll-up and offers Jump to latest.
         </li>
       </ul>
