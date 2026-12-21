@@ -1,4 +1,4 @@
-# Fast long transcript design
+# Agent chat performance design
 
 Checked against [STANDARDS.md](https://github.com/jake-ritz11/ritz-interface-studies/blob/main/STANDARDS.md) in
 ritz-interface-studies.

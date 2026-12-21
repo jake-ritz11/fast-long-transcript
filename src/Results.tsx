@@ -86,19 +86,18 @@ export function Results() {
         </li>
         <li>
           <strong>2 · Memoized markdown.</strong> Nothing I could measure here. Once only the streaming row renders, its
-          parse is small next to laying out the list. It adds a wrapper per block, about 12,500 more DOM nodes. It stays as a
-          toggle because it's the fix the AI SDK and Streamdown docs lead with, and the numbers say it isn't the one that
-          mattered for this transcript.
+          parse is small next to laying out the list. It adds a wrapper per block, about 12,500 more DOM nodes. I kept the toggle
+          because it's the fix the AI SDK and Streamdown docs lead with, and here it didn't matter.
         </li>
         <li>
-          <strong>3 · Skip off-screen rows.</strong> This was the one that mattered. <code>content-visibility</code> on
+          <strong>3 · Skip off-screen rows.</strong> This one did the work. <code>content-visibility</code> on
           chunks of 50 rows took INP to 72 ms and the p95 frame to 14 ms, with all 10,000 rows still in the page, so
           Ctrl+F finds the first message. Virtualizing went further (INP 24 ms, p95 11 ms, 10 MB of heap instead of 52), but
           only about 10 rows exist at a time and find-in-page can't reach the rest.
         </li>
         <li>
-          <strong>4 · Pinning.</strong> No real change in the numbers, and none expected: it fixes behavior. Stage 3's
-          own three runs ranged from 48 to 472 ms of INP. Naive pinning sets
+          <strong>4 · Pinning.</strong> The numbers didn't really move, and I didn't expect them to. This one fixes
+          behavior. For scale, stage 3's own three runs ranged from 48 to 472 ms of INP. Naive pinning sets
           the scroll to the end on every change, so scrolling up while it streams snaps back. The fixed version lets go on
           the first scroll-up and offers Jump to latest.
         </li>

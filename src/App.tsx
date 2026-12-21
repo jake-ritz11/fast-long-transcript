@@ -293,11 +293,10 @@ export function App() {
   return (
     <>
       <header className="top">
-        <p className="eyebrow">Case study · performance</p>
-        <h1>Fast long transcript</h1>
+        <h1>Agent chat performance</h1>
         <p className="lede">
-          A chat with {COUNT.toLocaleString()} messages and a reply streaming in. Turn the four fixes off one at a time, type
-          while it streams, scroll up, and watch the numbers. <a href="#results">Measured results</a>
+          {COUNT.toLocaleString()} messages and a reply streaming in. Turn a fix off and type while it streams to see what
+          that fix was worth. <a href="#results">Results</a>
         </p>
       </header>
       <main>

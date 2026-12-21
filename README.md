@@ -1,7 +1,7 @@
-# Fast long transcript
+# Agent chat performance
 
-A chat transcript with 10,000 messages and a reply streaming in, built naive first and then fixed one stage at a
-time. Each fix is a toggle in the live demo, and each one is measured in a real browser at a 4× CPU slowdown.
+A chat with 10,000 messages and a reply streaming in. I built it the obvious way first, then fixed it in four
+steps. Each fix is a switch in the live demo, and each one is measured in Chrome at a 4× CPU slowdown.
 
 - `DESIGN.md`: who it is for, the screens, and the interface standards it meets.
 - `src/`: the app (React, TypeScript, Vite). `store.ts` is the message store and the token streamer,
